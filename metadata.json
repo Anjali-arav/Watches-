@@ -1,0 +1,6 @@
+{
+  "name": "Chrono Luxe",
+  "description": "A premium, luxury watches e-commerce platform with fully interactive customer and admin dashboards.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
