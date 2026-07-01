@@ -13,7 +13,9 @@ export const CheckoutView: React.FC<CheckoutViewProps> = ({ onOpenAuth }) => {
     products,
     createOrder,
     setActiveView,
-    setPlacedOrder
+    setPlacedOrder,
+    checkoutPaymentMethod,
+    setCheckoutPaymentMethod
   } = useApp();
 
   // Shipping form fields
@@ -25,7 +27,12 @@ export const CheckoutView: React.FC<CheckoutViewProps> = ({ onOpenAuth }) => {
   const [pincode, setPincode] = useState('');
 
   // Payment choice
-  const [paymentMethod, setPaymentMethod] = useState<'Credit Card' | 'Debit Card' | 'UPI' | 'Cash on Delivery'>('Credit Card');
+  const [paymentMethod, setPaymentMethod] = useState<'Credit Card' | 'Debit Card' | 'UPI' | 'Cash on Delivery'>(checkoutPaymentMethod);
+
+  // Sync state from context when it changes (e.g. from quick COD button)
+  useEffect(() => {
+    setPaymentMethod(checkoutPaymentMethod);
+  }, [checkoutPaymentMethod]);
 
   // Load user data if logged in
   useEffect(() => {
@@ -84,13 +91,13 @@ export const CheckoutView: React.FC<CheckoutViewProps> = ({ onOpenAuth }) => {
   if (!currentUser) {
     return (
       <div id="checkout-gated-gate" className="mx-auto max-w-xl px-4 py-20 text-center space-y-6">
-        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-neutral-950 text-gold-400">
+        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-neutral-100 text-neutral-400">
           <ShieldCheck className="h-8 w-8" />
         </div>
         <div className="space-y-2">
-          <h2 className="font-serif text-2xl font-bold text-neutral-900">Premium Member Authentication</h2>
+          <h2 className="font-serif text-2xl font-bold text-neutral-900">Sign In or Register</h2>
           <p className="text-xs text-neutral-500 max-w-sm mx-auto leading-relaxed">
-            Chrono Luxe protects high-value orders. To ensure transaction validity and activate your 5-year warranty, you must log in or register before completing checkout.
+            Please sign in or register to complete your order.
           </p>
         </div>
         <button
@@ -265,7 +272,10 @@ export const CheckoutView: React.FC<CheckoutViewProps> = ({ onOpenAuth }) => {
                     type="radio"
                     name="payment_choice"
                     checked={paymentMethod === pm.id}
-                    onChange={() => setPaymentMethod(pm.id as any)}
+                    onChange={() => {
+                      setPaymentMethod(pm.id as any);
+                      setCheckoutPaymentMethod(pm.id as any);
+                    }}
                     className="mt-1 accent-neutral-950 shrink-0"
                   />
                   <div>

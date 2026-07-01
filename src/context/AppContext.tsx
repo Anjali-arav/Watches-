@@ -24,6 +24,8 @@ interface AppContextType {
   setSearchQuery: (query: string) => void;
   placedOrder: Order | null;
   setPlacedOrder: (order: Order | null) => void;
+  checkoutPaymentMethod: 'Credit Card' | 'Debit Card' | 'UPI' | 'Cash on Delivery';
+  setCheckoutPaymentMethod: (method: 'Credit Card' | 'Debit Card' | 'UPI' | 'Cash on Delivery') => void;
   showToast: (message: string, type?: 'success' | 'error' | 'info') => void;
   removeToast: (id: string) => void;
   login: (email: string, password: string) => boolean;
@@ -174,6 +176,7 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
   const [selectedProductId, setSelectedProductId] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [placedOrder, setPlacedOrder] = useState<Order | null>(null);
+  const [checkoutPaymentMethod, setCheckoutPaymentMethod] = useState<'Credit Card' | 'Debit Card' | 'UPI' | 'Cash on Delivery'>('Credit Card');
 
   // Keep localStorage updated
   useEffect(() => {
@@ -492,6 +495,8 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
         setSearchQuery,
         placedOrder,
         setPlacedOrder,
+        checkoutPaymentMethod,
+        setCheckoutPaymentMethod,
         showToast,
         removeToast,
         login,

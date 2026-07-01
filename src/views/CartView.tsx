@@ -1,6 +1,6 @@
 import React from 'react';
 import { useApp } from '../context/AppContext';
-import { Trash2, ShoppingCart, Plus, Minus, Landmark, ShieldCheck, RefreshCw } from 'lucide-react';
+import { Trash2, ShoppingCart, Plus, Minus, Landmark, ShieldCheck, RefreshCw, Truck, Banknote } from 'lucide-react';
 
 interface CartViewProps {
   onOpenAuth?: () => void;
@@ -14,7 +14,8 @@ export const CartView: React.FC<CartViewProps> = ({ onOpenAuth }) => {
     removeFromCart,
     setActiveView,
     setSelectedProductId,
-    currentUser
+    currentUser,
+    setCheckoutPaymentMethod
   } = useApp();
 
   // Map cart items to product details
@@ -259,11 +260,28 @@ export const CartView: React.FC<CartViewProps> = ({ onOpenAuth }) => {
 
             <button
               id="cart-checkout-btn"
-              onClick={() => setActiveView('checkout')}
+              onClick={() => {
+                setCheckoutPaymentMethod('Credit Card');
+                setActiveView('checkout');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
               className="w-full py-3.5 mt-2 bg-neutral-950 hover:bg-neutral-900 active:bg-neutral-950 text-gold-400 font-bold text-xs uppercase tracking-widest rounded-md transition-all flex items-center justify-center gap-2 cursor-pointer shadow-md shadow-neutral-950/10 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-neutral-950"
             >
               <Landmark className="w-4 h-4" />
               Proceed to Secure Checkout
+            </button>
+
+            <button
+              id="cart-cod-checkout-btn"
+              onClick={() => {
+                setCheckoutPaymentMethod('Cash on Delivery');
+                setActiveView('checkout');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+              className="w-full py-3.5 mt-2 bg-emerald-50 hover:bg-emerald-100/80 active:bg-emerald-100 border border-emerald-200/60 text-emerald-800 font-bold text-xs uppercase tracking-widest rounded-md transition-all flex items-center justify-center gap-2 cursor-pointer shadow-sm focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-emerald-500"
+            >
+              <Truck className="w-4 h-4 text-emerald-600" />
+              Order via Cash on Delivery
             </button>
           </div>
 

@@ -13,7 +13,9 @@ export const BuyNowView: React.FC<BuyNowViewProps> = ({ onOpenAuth }) => {
     currentUser,
     createDirectOrder,
     setActiveView,
-    setPlacedOrder
+    setPlacedOrder,
+    checkoutPaymentMethod,
+    setCheckoutPaymentMethod
   } = useApp();
 
   const product = products.find((p) => p.id === selectedProductId) || products[0];
@@ -26,7 +28,12 @@ export const BuyNowView: React.FC<BuyNowViewProps> = ({ onOpenAuth }) => {
   const [city, setCity] = useState('');
   const [pincode, setPincode] = useState('');
 
-  const [paymentMethod, setPaymentMethod] = useState<'Credit Card' | 'Debit Card' | 'UPI' | 'Cash on Delivery'>('Credit Card');
+  const [paymentMethod, setPaymentMethod] = useState<'Credit Card' | 'Debit Card' | 'UPI' | 'Cash on Delivery'>(checkoutPaymentMethod);
+
+  // Sync state from context when it changes
+  useEffect(() => {
+    setPaymentMethod(checkoutPaymentMethod);
+  }, [checkoutPaymentMethod]);
 
   // Pre-populate details from profile
   useEffect(() => {
@@ -97,13 +104,13 @@ export const BuyNowView: React.FC<BuyNowViewProps> = ({ onOpenAuth }) => {
   if (!currentUser) {
     return (
       <div id="buynow-gated-gate" className="mx-auto max-w-xl px-4 py-20 text-center space-y-6">
-        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-neutral-950 text-gold-400">
+        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-neutral-100 text-neutral-400">
           <ShieldAlert className="h-8 w-8" />
         </div>
         <div className="space-y-2">
-          <h2 className="font-serif text-2xl font-bold text-neutral-900">Premium Member Authentication</h2>
+          <h2 className="font-serif text-2xl font-bold text-neutral-900">Sign In or Register</h2>
           <p className="text-xs text-neutral-500 max-w-sm mx-auto leading-relaxed">
-            Direct instant purchases are reserved for our registered members. To secure your luxury timepiece transport, please log in or register before completing your order.
+            Please sign in or register to complete your order.
           </p>
         </div>
         <button
@@ -256,7 +263,10 @@ export const BuyNowView: React.FC<BuyNowViewProps> = ({ onOpenAuth }) => {
                     type="radio"
                     name="buynow_payment_choice"
                     checked={paymentMethod === pm.id}
-                    onChange={() => setPaymentMethod(pm.id as any)}
+                    onChange={() => {
+                      setPaymentMethod(pm.id as any);
+                      setCheckoutPaymentMethod(pm.id as any);
+                    }}
                     className="mt-1 accent-neutral-950 shrink-0"
                   />
                   <div>
