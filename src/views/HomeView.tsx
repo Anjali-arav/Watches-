@@ -24,6 +24,18 @@ export const HomeView: React.FC = () => {
     }
   ];
 
+  // Set SEO metadata on mount
+  useEffect(() => {
+    document.title = "Luxury Handbags | Premium Designer Bags Online";
+    let metaDescription = document.querySelector('meta[name="description"]');
+    if (!metaDescription) {
+      metaDescription = document.createElement('meta');
+      metaDescription.setAttribute('name', 'description');
+      document.head.appendChild(metaDescription);
+    }
+    metaDescription.setAttribute('content', 'Discover luxury handbags crafted with premium materials and timeless style. Shop elegant designer bags for every occasion with fast delivery.');
+  }, []);
+
   // Auto-advance slide
   useEffect(() => {
     const interval = setInterval(() => {
